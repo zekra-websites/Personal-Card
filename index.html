@@ -3,84 +3,445 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b14">
+<title>Personal Card | Zekra</title>
 
-<title>Personal Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
 
-<link rel="stylesheet" href="style.css">
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--primary:#8b5cf6;
+--secondary:#38bdf8;
+--bg:#080b14;
+--card:#111827;
+--text:#ffffff;
+--muted:#a1a1b5;
+}
+
+body{
+font-family:'Cairo',sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+overflow-x:hidden;
+}
+
+.background{
+position:fixed;
+inset:0;
+z-index:-1;
+overflow:hidden;
+background:
+radial-gradient(circle at 10% 10%,#241341,transparent 40%),
+radial-gradient(circle at 90% 80%,#092e48,transparent 40%),
+#080b14;
+}
+
+.glow{
+position:absolute;
+width:350px;
+height:350px;
+border-radius:50%;
+filter:blur(100px);
+opacity:.2;
+animation:move 12s infinite alternate;
+}
+
+.glow.one{
+background:#8b5cf6;
+top:-100px;
+left:-100px;
+}
+
+.glow.two{
+background:#0ea5e9;
+bottom:-100px;
+right:-100px;
+}
+
+@keyframes move{
+to{
+transform:translate(70px,100px) scale(1.3);
+}
+}
+
+.container{
+width:100%;
+max-width:480px;
+margin:auto;
+padding:24px 16px;
+}
+
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.brand{
+font-weight:800;
+font-size:20px;
+letter-spacing:2px;
+direction:ltr;
+}
+
+.icon-btn{
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+border-radius:14px;
+background:#ffffff0c;
+border:1px solid #ffffff20;
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+
+.profile{
+background:rgba(17,24,39,.85);
+border:1px solid #ffffff20;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 20px 60px #0005;
+animation:appear .7s ease;
+}
+
+.cover{
+height:145px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(120deg,#6d28d9,#2563eb,#06b6d4);
+}
+
+.cover:before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+border:35px solid #ffffff15;
+border-radius:50%;
+top:-110px;
+left:-30px;
+}
+
+.cover:after{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+border:25px solid #ffffff12;
+border-radius:50%;
+right:-50px;
+bottom:-170px;
+}
+
+.profile-body{
+text-align:center;
+padding:0 22px 24px;
+}
+
+.avatar{
+width:112px;
+height:112px;
+border-radius:50%;
+border:5px solid #111827;
+margin:-56px auto 12px;
+position:relative;
+background:#1e293b;
+box-shadow:0 0 0 3px #8b5cf6;
+}
+
+.avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+}
+
+h1{
+font-size:29px;
+font-weight:800;
+line-height:1.5;
+}
+
+.job{
+color:#c4b5fd;
+font-size:15px;
+font-weight:700;
+margin-top:3px;
+}
+
+.bio{
+font-size:14px;
+color:var(--muted);
+line-height:1.9;
+margin:12px 0;
+}
+
+.location{
+display:inline-flex;
+align-items:center;
+gap:7px;
+color:#cbd5e1;
+font-size:13px;
+background:#ffffff08;
+padding:5px 14px;
+border-radius:30px;
+}
+
+.location i{
+color:#a78bfa;
+}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:20px;
+}
+
+.action{
+border:0;
+border-radius:14px;
+padding:12px 6px;
+font-family:inherit;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+.save{
+background:linear-gradient(120deg,#7c3aed,#2563eb);
+color:white;
+}
+
+.share{
+background:#ffffff0c;
+border:1px solid #ffffff20;
+color:white;
+}
+
+.section{
+margin-top:24px;
+}
+
+.section-title{
+font-size:17px;
+font-weight:700;
+margin-bottom:12px;
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.section-title:before{
+content:"";
+width:4px;
+height:22px;
+border-radius:5px;
+background:linear-gradient(#8b5cf6,#38bdf8);
+}
+
+.social{
+display:flex;
+align-items:center;
+gap:14px;
+padding:14px;
+border:1px solid #ffffff15;
+background:rgba(17,24,39,.85);
+border-radius:18px;
+margin-bottom:11px;
+text-decoration:none;
+color:white;
+transition:.25s;
+}
+
+.social:hover{
+transform:translateY(-3px);
+border-color:#ffffff40;
+background:#1c2437;
+}
+
+.social:active{
+transform:scale(.98);
+}
+
+.social-icon{
+width:48px;
+height:48px;
+border-radius:15px;
+display:grid;
+place-items:center;
+font-size:24px;
+color:white;
+flex-shrink:0;
+}
+
+.instagram{
+background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+}
+
+.facebook{
+background:#1877f2;
+}
+
+.tiktok{
+background:#080808;
+border:1px solid #ffffff25;
+text-shadow:2px 1px #ff0050,-2px -1px #00f2ea;
+}
+
+.whatsapp{
+background:#25d366;
+}
+
+.email{
+background:#ea4335;
+}
+
+.social-info{
+flex:1;
+direction:ltr;
+text-align:left;
+}
+
+.social-name{
+font-size:16px;
+font-weight:700;
+}
+
+.social-user{
+font-size:12px;
+color:var(--muted);
+}
+
+.arrow{
+font-size:14px;
+color:#9ca3af;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.service{
+background:#ffffff08;
+border:1px solid #ffffff15;
+border-radius:18px;
+padding:18px 10px;
+text-align:center;
+font-size:13px;
+font-weight:600;
+}
+
+.service i{
+display:block;
+font-size:25px;
+color:#a78bfa;
+margin-bottom:8px;
+}
+
+footer{
+text-align:center;
+margin:28px 0 8px;
+color:#8b8b9e;
+font-size:12px;
+direction:ltr;
+}
+
+footer strong{
+color:#c4b5fd;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(min-width:700px){
+.container{
+padding-top:40px;
+}
+}
+
+</style>
 </head>
 
 <body>
 
-<div class="background"></div>
-
-<button id="themeBtn" class="theme-btn" aria-label="تغيير المظهر">
-<i class="fa-solid fa-moon"></i>
-</button>
+<div class="background">
+<div class="glow one"></div>
+<div class="glow two"></div>
+</div>
 
 <main class="container">
 
-<div class="card">
+<header class="topbar">
+<div class="brand">ZEKRA.</div>
 
-<div class="cover">
-<span class="cover-pattern"></span>
+<button class="icon-btn" onclick="shareCard()">
+<i class="fa-solid fa-share-nodes"></i>
+</button>
+</header>
+
+<section class="profile">
+
+<div class="cover"></div>
+
+<div class="profile-body">
+
+<div class="avatar">
+<img src="profile.jpg" alt="Profile">
 </div>
 
-<div class="profile">
-<img id="profileImage" src="images/profile.jpg" alt="الصورة الشخصية">
+<h1>Zekra Websites</h1>
 
-<div class="verified">
-<i class="fa-solid fa-check"></i>
-</div>
+<div class="job">
+Web Developer & Designer
 </div>
 
-<div class="details">
-
-<h1 id="name"></h1>
-
-<h2 id="job"></h2>
-
-<p id="bio"></p>
+<p class="bio">
+مطور ومصمم مواقع، متخصص في تصميم مواقع
+احترافية وتجارب رقمية مميزة.
+</p>
 
 <div class="location">
 <i class="fa-solid fa-location-dot"></i>
-<span id="location"></span>
-</div>
-
+Cairo, Egypt
 </div>
 
 <div class="actions">
 
-<a id="whatsapp" class="action whatsapp">
-<i class="fa-brands fa-whatsapp"></i>
-<span>واتساب</span>
-</a>
-
-<a id="call" class="action call">
-<i class="fa-solid fa-phone"></i>
-<span>اتصال</span>
-</a>
-
-</div>
-
-<div class="social-title">
-<h3>تواصل معايا</h3>
-</div>
-
-<div class="socials" id="socials"></div>
-
-<div class="extra-buttons">
-
-<button id="saveContact">
-<i class="fa-solid fa-address-card"></i>
-حفظ جهة الاتصال
+<button class="action save" onclick="saveContact()">
+<i class="fa-solid fa-user-plus"></i>
+حفظ الرقم
 </button>
 
-<button id="shareCard">
+<button class="action share" onclick="shareCard()">
 <i class="fa-solid fa-share-nodes"></i>
 مشاركة الكارت
 </button>
@@ -88,6 +449,125 @@
 </div>
 
 </div>
+</section>
+
+<section class="section">
+
+<h2 class="section-title">
+تواصل معايا
+</h2>
+
+<a class="social"
+href="https://www.instagram.com/zekrawebsites?avpt=MXM2YW4xeHhlb3Y1YQ=="
+target="_blank">
+
+<div class="social-icon instagram">
+<i class="fa-brands fa-instagram"></i>
+</div>
+
+<div class="social-info">
+<div class="social-name">Instagram</div>
+<div class="social-user">@USERNAME</div>
+</div>
+
+<i class="fa-solid fa-chevron-left arrow"></i>
+</a>
+
+<a class="social"
+href="https://www.facebook.com/USERNAME"
+target="_blank">
+
+<div class="social-icon facebook">
+<i class="fa-brands fa-facebook-f"></i>
+</div>
+
+<div class="social-info">
+<div class="social-name">Facebook</div>
+<div class="social-user">My Profile</div>
+</div>
+
+<i class="fa-solid fa-chevron-left arrow"></i>
+</a>
+
+<a class="social"
+href="https://www.tiktok.com/@zekraa021?_r=1&_t=ZS-9CYaEO04A6u"
+target="_blank">
+
+<div class="social-icon tiktok">
+<i class="fa-brands fa-tiktok"></i>
+</div>
+
+<div class="social-info">
+<div class="social-name">TikTok</div>
+<div class="social-user">@USERNAME</div>
+</div>
+
+<i class="fa-solid fa-chevron-left arrow"></i>
+</a>
+
+<a class="social"
+href="https://wa.me/20100850437"
+target="_blank">
+
+<div class="social-icon whatsapp">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+
+<div class="social-info">
+<div class="social-name">WhatsApp</div>
+<div class="social-user">Send a message</div>
+</div>
+
+<i class="fa-solid fa-chevron-left arrow"></i>
+</a>
+
+<a class="social"
+href="mailto:example@gmail.com">
+
+<div class="social-icon email">
+<i class="fa-solid fa-envelope"></i>
+</div>
+
+<div class="social-info">
+<div class="social-name">Email</div>
+<div class="social-user">Business inquiries</div>
+</div>
+
+<i class="fa-solid fa-chevron-left arrow"></i>
+</a>
+
+</section>
+
+<section class="section">
+
+<h2 class="section-title">
+الخدمات
+</h2>
+
+<div class="services">
+
+<div class="service">
+<i class="fa-solid fa-code"></i>
+تطوير المواقع
+</div>
+
+<div class="service">
+<i class="fa-solid fa-palette"></i>
+تصميم المواقع
+</div>
+
+<div class="service">
+<i class="fa-solid fa-id-card"></i>
+كروت شخصية
+</div>
+
+<div class="service">
+<i class="fa-solid fa-gift"></i>
+مواقع الهدايا
+</div>
+
+</div>
+</section>
 
 <footer>
 Made by <strong>Zekra</strong> ❤️
@@ -95,8 +575,62 @@ Made by <strong>Zekra</strong> ❤️
 
 </main>
 
-<div id="toast"></div>
+<script>
 
-<script src="script.js"></script>
+function shareCard(){
+
+if(navigator.share){
+
+navigator.share({
+title:"Personal Card",
+text:"شوف الكارت الشخصي بتاعي",
+url:window.location.href
+}).catch(()=>{});
+
+}else{
+
+navigator.clipboard.writeText(
+window.location.href
+).then(()=>{
+alert("تم نسخ رابط الكارت");
+}).catch(()=>{
+prompt("انسخ رابط الكارت:",window.location.href);
+});
+
+}
+
+}
+
+function saveContact(){
+
+const contact=`BEGIN:VCARD
+VERSION:3.0
+FN:اسمك هنا
+TITLE:Web Developer
+TEL;TYPE=CELL:+201000000000
+EMAIL:example@gmail.com
+END:VCARD`;
+
+const blob=new Blob(
+[contact],
+{type:"text/vcard;charset=utf-8"}
+);
+
+const url=URL.createObjectURL(blob);
+
+const a=document.createElement("a");
+
+a.href=url;
+a.download="contact.vcf";
+a.click();
+
+setTimeout(()=>{
+URL.revokeObjectURL(url);
+},1000);
+
+}
+
+</script>
+
 </body>
 </html>
